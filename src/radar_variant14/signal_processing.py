@@ -1,4 +1,4 @@
-"""Signal model, detectors, and statistical trials."""
+"""Модель сигнала, детекторы и статистические испытания."""
 
 import numpy as np
 

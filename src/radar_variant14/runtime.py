@@ -1,4 +1,4 @@
-"""Plot setup and text report output."""
+"""Настройка графиков и вывод текстового отчета."""
 import os
 import time
 import warnings

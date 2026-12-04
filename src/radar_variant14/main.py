@@ -1,4 +1,4 @@
-"""Run calculations and save results."""
+"""Выполнение расчетов и сохранение результатов."""
 
 import os
 import time

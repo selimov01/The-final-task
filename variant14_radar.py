@@ -1,4 +1,4 @@
-"""Entry point for the variant 14 radar calculations."""
+"""Точка входа для расчетов радиолокационной модели варианта 14."""
 from pathlib import Path
 import sys
 

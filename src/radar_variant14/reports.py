@@ -1,4 +1,4 @@
-"""Calculation tables and parameter checks."""
+"""Расчетные таблицы и проверка параметров."""
 
 import numpy as np
 
@@ -42,11 +42,9 @@ from .runtime import (
 )
 
 def calc_report():
-    log("=" * 74)
     log(f"ВАРИАНТ {VARIANT}. {SCENARIO}")
-    log("=" * 74)
     log(f"seed = {SEED};  реализаций на точку = {N_REAL};  режим QUICK = {QUICK}")
-    log("\n--- 2.1 Расчетная таблица ---")
+    log("\n2.1 Расчетная таблица")
     rows = [
         ("Длина волны λ", f"{LAM*100:.3f} см"),
         ("Период повторения T", f"{T_PRI*1e6:.2f} мкс"),
@@ -78,7 +76,7 @@ def calc_report():
     log(f"  Макс. число импульсов за 45 мс: {int(np.floor(T_ILLUM*PRF))}")
 
 def checks_report():
-    log("\n--- 2.2 Автоматические проверки ---")
+    log("\n2.2 Автоматические проверки")
 
     def line(name, ok, info):
         log(f"  [{'OK' if ok else 'НАРУШЕНО'}] {name}: {info}")

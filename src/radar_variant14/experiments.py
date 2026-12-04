@@ -1,4 +1,4 @@
-"""Radar experiments and plot generation."""
+"""Эксперименты с радиолокационной моделью и построение графиков."""
 
 import os
 
@@ -128,7 +128,7 @@ def base_model(rng):
     ax.legend(fontsize=8, loc="upper right")
     savefig(fig, "fig1_range_profile.png")
 
-    # Карта дальность — скорость.
+    # Карта дальности и скорости.
     fig, ax = plt.subplots(figsize=(9, 4.8))
     pm = ax.pcolormesh(R_CELLS / 1e3, v_axis, 10 * np.log10(P + 1e-12), shading="auto",
                        cmap="viridis", vmin=-3, vmax=16)
@@ -144,7 +144,7 @@ def base_model(rng):
     ax.plot(R2 / 1e3, VR2, "s", mfc="none", mec="white", ms=18, mew=1.5, label="истинная ячейка цели 2")
     ax.set_xlabel("Дальность, км")
     ax.set_ylabel("Радиальная скорость, м/с")
-    ax.set_title("Рис. 2. Карта «дальность — радиальная скорость» (N = 96)")
+    ax.set_title("Рис. 2. Карта «дальность – радиальная скорость» (N = 96)")
     ax.legend(fontsize=8, loc="lower left", framealpha=0.85)
     ax.grid(False)
     savefig(fig, "fig2_range_velocity_map.png")
@@ -243,7 +243,7 @@ def n_experiment(rng):
         "квантование до δR/2 = %.1f м)" % (D_R / 2))
     log("  (потери при f_D = потери на разнесение истинной f_D и центра доплеровского фильтра; "
         "зависят от N, т.к. сетка каналов PRF/N)")
-    log("\n  Дальность, при которой Pd = 0,9 (CFAR M=24) — чувствительность:")
+    log("\n  Дальность обнаружения при Pd = 0,9 (CFAR M=24):")
     rmax = {}
     for n in N_LIST:
         s_req = snr_at_pd(SNR1_GRID, [r["pd_cfar24"] for r in data[n]], 0.9)
@@ -284,7 +284,7 @@ def n_experiment(rng):
     axs[1].legend(fontsize=8)
     savefig(fig, "fig5_N_experiment.png")
 
-    # Карты дальность — скорость для каждого N.
+    # Карты дальности и скорости для каждого N.
     fig, axs = plt.subplots(1, 3, figsize=(13, 4.2), sharey=True)
     mesh = None
     for ax, n in zip(axs, N_LIST):
@@ -318,7 +318,7 @@ def n_experiment(rng):
     if mesh is None:
         raise ValueError("N_LIST must contain at least one value")
     fig.colorbar(mesh, ax=axs, label="дБ отн. шума", shrink=0.9)
-    fig.suptitle("Рис. 6. Карты «дальность — скорость» (фрагмент ±300 м) при разных N")
+    fig.suptitle("Рис. 6. Карты «дальность – скорость» (фрагмент ±300 м) при разных N")
     path = os.path.join(OUT_DIR, "fig6_N_maps.png")
     fig.savefig(path)
     plt.close(fig)
@@ -336,7 +336,7 @@ def n_experiment(rng):
     ax.axvline(R_UNAMB / 1e3, color="r", ls="--", label=f"R_одн = {R_UNAMB/1e3:.1f} км")
     ax.set_xlabel("Дальность, км")
     ax.set_ylabel("ОСШ на выходе накопления, дБ")
-    ax.set_title("Рис. 7. ОСШ от дальности (точки — R при Pd = 0,9)")
+    ax.set_title("Рис. 7. ОСШ от дальности (точки: R при Pd = 0,9)")
     ax.legend(fontsize=8)
     savefig(fig, "fig7_snr_vs_range.png")
     return data, real, rmax
@@ -356,7 +356,7 @@ def two_targets_experiment(rng):
     return r
 
 def modernization(rng):
-    log("7. МОДЕРНИЗАЦИИ (N = 96, CFAR M=24; ОСШ — идеальное на выходе накопления)")
+    log("7. МОДЕРНИЗАЦИИ (N = 96, CFAR M=24; ОСШ – идеальное на выходе накопления)")
     cfgs = [("Базовый (прямоуг. окно, БПФ N)", "rect", 1),
             ("М1: окно Хэмминга", "hamming", 1),
             ("М2: БПФ 2N (дополнение нулями)", "rect", 2),
